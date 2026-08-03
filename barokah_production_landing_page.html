@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barokah Production | Social Media Branding & Creative Partner</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            green: '#1b7a37',
+                            'green-dark': '#0d421d',
+                            'green-light': '#00E653',
+                            yellow: '#FFE600',
+                            orange: '#FF7700',
+                            red: '#FF3B00',
+                            maroon: '#901A0E',
+                            blue: '#3B82F6',
+                            gray: '#F2F4F7'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        display: ['Poppins', 'Plus Jakarta Sans', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'glow-green': '0 0 30px -5px rgba(27, 122, 55, 0.4)',
+                        'glow-orange': '0 0 30px -5px rgba(255, 119, 0, 0.3)',
+                        'glow-yellow': '0 0 25px -5px rgba(255, 230, 0, 0.4)',
+                        'card-hover': '0 20px 40px -15px rgba(0, 0, 0, 0.12)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Animations & Effects */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .dark .glass-nav {
+            background: rgba(13, 30, 18, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #1b7a37 0%, #FF7700 50%, #FFE600 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-bg-hero {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(27, 122, 55, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(255, 119, 0, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(255, 230, 0, 0.08) 0%, transparent 50%);
+        }
+
+        .hero-image-accent {
+            position: absolute;
+            top: 25%;
+            left: 2.5rem;
+            width: 22rem;
+            height: 22rem;
+            border-radius: 9999px;
+            background:
+                radial-gradient(circle at 40% 40%, rgba(16, 185, 129, 0.35), transparent 56%),
+                url("logo.png") center 45% / 65% contain no-repeat;
+            background-blend-mode: screen;
+            filter: blur(1px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-image-accent::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            box-shadow: 0 0 120px 45px rgba(16, 185, 129, 0.18);
+            opacity: 0.9;
+            pointer-events: none;
+        }
+
+        .gradient-badge {
+            background: linear-gradient(135deg, #1b7a37 0%, #0d421d 100%);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Ripple effect */
+        .btn-ripple {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-ripple::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease-out, height 0.6s ease-out;
+        }
+
+        .btn-ripple:active::after {
+            width: 300px;
+            height: 300px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-[#07130a] text-slate-800 dark:text-slate-100 font-sans transition-colors duration-300 overflow-x-hidden">
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen pt-16 pb-20 flex items-center justify-center gradient-bg-hero overflow-hidden">
+        
+        <!-- Decorative Ambient Lights -->
+        <div class="absolute top-1/4 left-10 w-96 h-96 rounded-full blur-3xl pointer-events-none hero-image-accent"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-brand-orange/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/3 right-1/4 w-80 h-80 bg-brand-yellow/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Left Content -->
+                <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                    
+                    <!-- Tagline Pill Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card border border-brand-green/30 text-brand-green dark:text-brand-green-light font-semibold text-xs sm:text-sm tracking-wide shadow-sm animate-pulse">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brand-green-light"></span>
+                        <span>Social Media Branding</span>
+                    </div>
+
+                    <!-- Main Headline from PDF -->
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] font-display">
+                        BAROKAH PRODUCTION
+                        <span class="block mt-2 text-transparent bg-clip-text bg-gradient-to-r from-brand-green via-brand-orange to-brand-yellow">
+                            &ldquo;Harga Kaki Lima, Kualitas Bintang Lima&rdquo;
+                        </span>
+                    </h1>
+
+                    <!-- Supporting Intro text from PDF -->
+                    <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed font-normal max-w-2xl mx-auto lg:mx-0">
+                        Production house sekaligus creative partner yang membantu brand, UMKM, kreator, dan personal brand menghasilkan konten kreatif yang berkualitas, relevan, dan dekat dengan audiens.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="https://wa.me/6281382432895?text=Halo%20Barokah%20Production,%20saya%20ingin%20konsultasi%20layanan%20kreatif." target="_blank" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-brand-green hover:bg-brand-green-dark text-white font-bold text-base shadow-lg shadow-brand-green/30 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-3 btn-ripple">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Konsultasi Gratis</span>
+                        </a>
+                        
+                        <a href="#services" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-card hover:bg-slate-200/50 dark:hover:bg-slate-800/50 text-slate-800 dark:text-white font-bold text-base transition-all duration-300 flex items-center justify-center gap-2 border border-slate-300 dark:border-slate-700">
+                            <span>Jelajahi Layanan</span>
+                            <i class="fa-solid fa-arrow-down text-sm text-brand-green"></i>
+                        </a>
+                    </div>
+
+                    <!-- Quick Stats Badges -->
+                    <div class="pt-8 border-t border-slate-200/60 dark:border-slate-800/80 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+                        <div class="text-center lg:text-left">
+                            <p class="text-2xl sm:text-3xl font-extrabold text-brand-green dark:text-brand-green-light">100%</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Kualitas Berdampak</p>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <p class="text-2xl sm:text-3xl font-extrabold text-brand-orange">Affordable</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Harga Kaki Lima</p>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <p class="text-2xl sm:text-3xl font-extrabold text-brand-blue">360°</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">Solusi Media Sosial</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Hero Right Visual Showcase -->
+                <div class="lg:col-span-5 relative flex justify-center">
+                    
+                    <!-- Decorative Graphic Glass Box -->
+                    <div class="relative w-full max-w-md aspect-square rounded-3xl glass-card p-6 shadow-2xl border border-white/40 dark:border-white/10 flex flex-col justify-between overflow-hidden group">
+                        
+                        <!-- Background Glow Accent -->
+                        <div class="absolute -right-20 -top-20 w-60 h-60 bg-brand-green/30 rounded-full blur-2xl group-hover:scale-125 transition-transform duration-700"></div>
+                        <div class="absolute -left-20 -bottom-20 w-60 h-60 bg-brand-orange/20 rounded-full blur-2xl group-hover:scale-125 transition-transform duration-700"></div>
+
+                        <!-- Top Brand Card Header -->
+                        <div class="flex items-center justify-between z-10">
+                            <div>
+                                <h2 class="text-sm font-bold text-slate-900 dark:text-white">Official Identity</h2>
+                                <p class="text-xs text-brand-green font-semibold">@barokah_berkah</p>
+                            </div>
+                            
+                        </div>
+
+                        <!-- Center Visual Mockup Box -->
+                        <div class="my-6 space-y-3 z-10">
+                            <!-- Social Post Sample Preview -->
+                            <div class="p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 shadow-md border border-slate-100 dark:border-slate-800 space-y-2">
+                                <div class="flex items-center justify-between text-xs text-slate-500">
+                                    
+                                    <span class="text-xl text-brand-green font-semibold"><i class="fa-solid fa-fire mr-1"></i>CORES VALUES</span>
+                                </div>
+                                <div class="h-28 rounded-xl bg-gradient-to-br from-brand-green via-emerald-600 to-teal-800 p-3 flex flex-col justify-end text-white relative overflow-hidden">
+                                    <p class="text-2xl font-bold uppercase tracking-wider text-brand-yellow ">BERKAH</p>
+                                    <p class="text-base font-extrabold leading-tight">Berdampak, Efisien, Relevan, Kreatif, Amanah, Handal. 🔥</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge Card 1 -->
+                        <div class="z-10 flex items-center justify-between pt-2 border-t border-slate-200/50 dark:border-slate-800">
+                            <div class="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                                <i class="fa-solid text-brand-green text-sm"></i>
+                                <span></span>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                                <i class="fa-solid text-brand-orange text-sm"></i>
+                                <span></span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 relative bg-white dark:bg-[#0b1a0e] transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Visual Graphics -->
+                <div class="lg:col-span-5 reveal-on-scroll">
+                    <div class="relative">
+                        <!-- Decorative Frame -->
+                        <div class="aspect-[4/5] rounded-3xl bg-gradient-to-br from-brand-green via-emerald-800 to-slate-900 p-8 flex flex-col justify-between shadow-2xl relative overflow-hidden group">
+                            
+                            <div class="absolute inset-0 bg-[radial-gradient(#00E653_1px,transparent_1px)] [background-size:16px_16px] opacity-10"></div>
+                            
+                            <!-- Brand Badge inside image -->
+                            <div class="z-10 flex justify-between items-start">
+                                <div class="px-4 py-2 rounded-xl glass-card text-white text-xs font-bold tracking-wider uppercase border border-white/20">
+                                    ABOUT US
+                                </div>
+                                <div class="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white text-xl">
+                                    <i class="fa-solid fa-bullhorn text-brand-yellow"></i>
+                                </div>
+                            </div>
+
+                            <!-- Text Graphic -->
+                            <div class="my-auto text-center z-10 py-8">
+                                <h3 class="text-3xl font-extrabold text-white font-display mt-4">Barokah Production</h3>
+                                <p class="text-emerald-200 text-sm mt-1 font-medium">Creative Partner & Production House</p>
+                            </div>
+
+                            <!-- Bottom Quote Box -->
+                            <div class="z-10 glass-card p-4 rounded-2xl border border-white/20 text-white">
+                                <p class="text-xs italic text-emerald-100">
+                                    &ldquo;Kami percaya bahwa proses kreatif tidak harus rumit dan mahal untuk menghasilkan karya yang berdampak.&rdquo;
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Paragraph Text from PDF -->
+                <div class="lg:col-span-7 space-y-6 reveal-on-scroll">
+                    
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-brand-green/10 text-brand-green font-bold text-xs uppercase tracking-wider">
+                        Tentang Kami
+                    </div>
+
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white font-display tracking-tight leading-tight">
+                        Mengenal Lebih Dekat <br class="hidden sm:inline">Barokah Production
+                    </h2>
+
+                    <!-- Exact PDF Paragraph Preserved -->
+                    <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed space-y-4 font-normal">
+                        <p class="bg-slate-50 dark:bg-slate-900/60 p-6 rounded-2xl border-l-4 border-brand-green shadow-sm">
+                            <strong class="text-slate-900 dark:text-white font-semibold">Barokah Production</strong> adalah production house sekaligus creative partner yang hadir dari keinginan untuk membantu brand, UMKM, kreator, dan personal brand menghasilkan konten kreatif yang berkualitas, relevan, dan dekat dengan audiens.<br>Kami percaya bahwa proses kreatif tidak harus rumit dan mahal untuk menghasilkan karya yang berdampak. Karena itu, kami hadir dengan semangat <span class="font-bold text-slate-900 dark:text-white bg-brand-yellow/30 px-2 py-0.5 rounded">&ldquo;Harga Kaki Lima, Kualitas Bintang Lima&rdquo;</span>, yaitu memberikan solusi kreatif yang terjangkau dengan tetap mengutamakan kualitas dan hasil terbaik.
+                        </p>
+                    </div>
+
+                    <!-- Target Audience Pills -->
+                    <div class="pt-4 space-y-3">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Target Mitramu:</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold border border-slate-200 dark:border-slate-700 flex items-center gap-1.5">
+                                <i class="fa-solid fa-store text-brand-green"></i> UMKM
+                            </span>
+                            <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold border border-slate-200 dark:border-slate-700 flex items-center gap-1.5">
+                                <i class="fa-solid fa-briefcase text-brand-blue"></i> Brand & Corporate
+                            </span>
+                            <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold border border-slate-200 dark:border-slate-700 flex items-center gap-1.5">
+                                <i class="fa-solid fa-user-astronaut text-brand-orange"></i> Personal Brand & Kreator
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section id="workflow" class="py-24 px-6 md:px-16 lg:px-24">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="font-display font-extrabold text-4xl md:text-6xl text-bk-darkgreen uppercase mb-16 text-center reveal-up">Our <span class="text-bk-blue">Workflow</span></h2>
+                
+                <div class="relative">
+                    <!-- Vertical Line -->
+                    <div class="absolute left-[27px] md:left-1/2 top-0 bottom-0 w-[2px] bg-bk-darkgreen/10 -translate-x-1/2"></div>
+                    
+                    <div class="flex flex-col gap-12">
+                        <!-- Step 1 -->
+                        <div class="relative flex md:justify-end items-center md:even:justify-start group reveal-up">
+                            <div class="absolute left-[28px] md:left-1/2 w-4 h-4 rounded-full bg-bk-offwhite border-4 border-bk-darkgreen -translate-x-1/2 z-10 group-hover:border-bk-yellow group-hover:scale-125 transition-all"></div>
+                            <div class="ml-16 md:ml-0 md:w-[45%] md:pl-0 md:pr-12 md:text-right relative">
+                                <h3 class="text-xs font-bold text-bk-yellow tracking-widest mb-1">01</h3>
+                                <h4 class="text-2xl font-display font-bold text-bk-darkgreen uppercase">Brainstorming: Riset dan Brief dengan client</h4>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 2 -->
+                        <div class="relative flex md:justify-end items-center md:flex-row-reverse group reveal-up">
+                            <div class="absolute left-[28px] md:left-1/2 w-4 h-4 rounded-full bg-bk-offwhite border-4 border-bk-darkgreen -translate-x-1/2 z-10 group-hover:border-bk-orange group-hover:scale-125 transition-all"></div>
+                            <div class="ml-16 md:ml-0 md:w-[45%] md:pr-0 md:pl-12 text-left relative">
+                                <h3 class="text-xs font-bold text-bk-orange tracking-widest mb-1">02</h3>
+                                <h4 class="text-2xl font-display font-bold text-bk-darkgreen uppercase">Pra-produksi</h4>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="relative flex md:justify-end items-center group reveal-up">
+                            <div class="absolute left-[28px] md:left-1/2 w-4 h-4 rounded-full bg-bk-offwhite border-4 border-bk-darkgreen -translate-x-1/2 z-10 group-hover:border-bk-maroon group-hover:scale-125 transition-all"></div>
+                            <div class="ml-16 md:ml-0 md:w-[45%] md:pl-0 md:pr-12 md:text-right relative">
+                                <h3 class="text-xs font-bold text-bk-maroon tracking-widest mb-1">03</h3>
+                                <h4 class="text-2xl font-display font-bold text-bk-darkgreen uppercase">produksi</h4>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="relative flex md:justify-end items-center md:flex-row-reverse group reveal-up">
+                            <div class="absolute left-[28px] md:left-1/2 w-4 h-4 rounded-full bg-bk-offwhite border-4 border-bk-darkgreen -translate-x-1/2 z-10 group-hover:border-bk-emerald group-hover:scale-125 transition-all"></div>
+                            <div class="ml-16 md:ml-0 md:w-[45%] md:pr-0 md:pl-12 text-left relative">
+                                <h3 class="text-xs font-bold text-bk-emerald tracking-widest mb-1">04</h3>
+                                <h4 class="text-2xl font-display font-bold text-bk-darkgreen uppercase">pasca produksi</h4>
+                            </div>
+                        </div>
+
+                        <!-- Step 5 -->
+                        <div class="relative flex md:justify-end items-center group reveal-up">
+                            <div class="absolute left-[28px] md:left-1/2 w-4 h-4 rounded-full bg-bk-offwhite border-4 border-bk-darkgreen -translate-x-1/2 z-10 group-hover:border-bk-blue group-hover:scale-125 transition-all"></div>
+                            <div class="ml-16 md:ml-0 md:w-[45%] md:pl-0 md:pr-12 md:text-right relative">
+                                <h3 class="text-xs font-bold text-bk-blue tracking-widest mb-1">05</h3>
+                                <h4 class="text-2xl font-display font-bold text-bk-darkgreen uppercase">Upload</h4>
+                            </div>
+                        </div>
+
+                        <!-- Step 6 -->
+                        <div class="relative flex md:justify-end items-center md:flex-row-reverse group reveal-up">
+                            <div class="absolute left-[28px] md:left-1/2 w-4 h-4 rounded-full bg-bk-offwhite border-4 border-bk-darkgreen -translate-x-1/2 z-10 group-hover:border-bk-maroon group-hover:scale-125 transition-all"></div>
+                            <div class="ml-16 md:ml-0 md:w-[45%] md:pr-0 md:pl-12 text-left relative">
+                                <h3 class="text-xs font-bold text-bk-maroon tracking-widest mb-1">06</h3>
+                                <h4 class="text-2xl font-display font-bold text-bk-darkgreen uppercase">analisis</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- Vision & Mission Section -->
+    <section class="py-20 bg-slate-100 dark:bg-[#07130a] relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal-on-scroll">
+                <span class="px-3 py-1 rounded-lg bg-brand-orange/10 text-brand-orange font-bold text-xs uppercase tracking-wider">
+                    Visi & Misi
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white font-display mt-3">
+                    Komitmen Kualitas & Hasil Berdampak
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-2 text-base">
+                    Landasan utama Barokah Production dalam memberikan solusi media sosial terbaik.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-stretch">
+                
+                <!-- Vision Card -->
+                <div class="glass-card p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl relative group hover:border-brand-green transition-all duration-300 reveal-on-scroll">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-green/10 text-brand-green flex items-center justify-center text-2xl font-bold mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white font-display mb-4">Visi Utama</h3>
+                    <p class="text-slate-600 dark:text-slate-300 text-base leading-relaxed">
+                        Menjadi production house dan creative partner yang menghadirkan konten berkualitas dan solusi kreatif berbasis nilai lokal untuk memperkuat brand dan mendorong pertumbuhan bisnis.
+                    </p>
+                </div>
+
+                <!-- Mission Card -->
+                <div class="glass-card p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl relative group hover:border-brand-orange transition-all duration-300 reveal-on-scroll">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-orange/10 text-brand-orange flex items-center justify-center text-2xl font-bold mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                    <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white font-display mb-4">Misi Kami</h3>
+                    <ul class="space-y-3 text-slate-600 dark:text-slate-300 text-sm sm:text-base">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-brand-green mt-1"></i>
+                            <span>Menciptakan konten autentik dan kreatif untuk meningkatkan engagement secara organik.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-brand-green mt-1"></i>
+                            <span>Membantu bisnis membangun branding yang kuat melalui strategi konten yang tepat.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-brand-green mt-1"></i>
+                            <span>Menghadirkan produksi berkualitas melalui proses kerja yang efisien dan profesional.</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Services Section (SERVICE++) -->
+    <section id="services" class="py-24 bg-white dark:bg-[#0b1a0e] relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal-on-scroll">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-brand-green/10 text-brand-green font-bold text-xs uppercase tracking-wider">
+                    <i class="fa-solid fa-sparkles"></i> SERVICE++
+                </div>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white font-display mt-3">
+                    Layanan Kreatif Lengkap
+                </h2>
+                <p class="text-slate-600 dark:text-slate-300 mt-3 text-base sm:text-lg">
+                    Daftar layanan resmi dari Barokah Production untuk mengoptimalkan media sosial Anda.
+                </p>
+            </div>
+
+            <!-- Grid of Services from PDF -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Service 1: PERENCANAAN KONTEN -->
+                <div class="glass-card p-8 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-brand-green/50 shadow-lg hover:shadow-glow-green hover:-translate-y-2 transition-all duration-300 group flex flex-col justify-between reveal-on-scroll">
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-green to-emerald-700 text-white flex items-center justify-center text-2xl font-bold shadow-md mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white font-display mb-3 group-hover:text-brand-green transition-colors">
+                            PERENCANAAN KONTEN
+                        </h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            Penyusunan strategi ide, pilar konten, dan kalender editorial yang matang agar setiap unggahan relevan, terarah, dan konsisten menarik minat target audiens Anda.
+                        </p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-brand-green">
+                        <span>Strategi & Konsep</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Service 2: DESAIN MEDIA SOSIAL -->
+                <div class="glass-card p-8 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-brand-orange/50 shadow-lg hover:shadow-glow-orange hover:-translate-y-2 transition-all duration-300 group flex flex-col justify-between reveal-on-scroll">
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-orange to-amber-600 text-white flex items-center justify-center text-2xl font-bold shadow-md mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-palette"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white font-display mb-3 group-hover:text-brand-orange transition-colors">
+                            DESAIN MEDIA SOSIAL
+                        </h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            Pembuatan visual feeds, carousel, microblog, banner, dan elemen grafis yang estetik, modern, serta memperkuat identitas brand Anda di media sosial.
+                        </p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-brand-orange">
+                        <span>Visual Branding</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Service 3: SHOOTING DAN EDITING -->
+                <div class="glass-card p-8 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-brand-yellow/80 shadow-lg hover:shadow-glow-yellow hover:-translate-y-2 transition-all duration-300 group flex flex-col justify-between reveal-on-scroll">
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-500 to-amber-600 text-white flex items-center justify-center text-2xl font-bold shadow-md mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-video"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white font-display mb-3 group-hover:text-yellow-600 dark:group-hover:text-brand-yellow transition-colors">
+                            SHOOTING DAN EDITING
+                        </h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            Proses pengambilan gambar profesional serta pengeditan video Reels, TikTok, dan Shorts berkualifikasi tinggi dengan transisi halus dan narasi menarik.
+                        </p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-yellow-600 dark:text-brand-yellow">
+                        <span>Produksi Video</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Service 4: DIGITAL PUBLIC RELATIONS -->
+                <div class="glass-card p-8 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-brand-blue/50 shadow-lg hover:-translate-y-2 transition-all duration-300 group flex flex-col justify-between reveal-on-scroll">
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-blue to-indigo-700 text-white flex items-center justify-center text-2xl font-bold shadow-md mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white font-display mb-3 group-hover:text-brand-blue transition-colors">
+                            DIGITAL PUBLIC RELATIONS
+                        </h3>
+                        <p class="text-xs font-bold text-brand-blue mb-2 uppercase tracking-wide">MENJAGA CITRA BRAND DI SOCIAL MEDIA</p>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            Pengelolaan komunikasi publik digital untuk membangun reputasi positif, menjaga keharmonisan hubungan dengan netizen, serta meredam resiko krisis citra brand.
+                        </p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-brand-blue">
+                        <span>Reputasi Brand</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Service 5: INFLUENCER MANAGEMENT -->
+                <div class="glass-card p-8 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-brand-red/50 shadow-lg hover:-translate-y-2 transition-all duration-300 group flex flex-col justify-between reveal-on-scroll">
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-red to-rose-700 text-white flex items-center justify-center text-2xl font-bold shadow-md mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-users-viewfinder"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white font-display mb-3 group-hover:text-brand-red transition-colors">
+                            INFLUENCER MANAGEMENT
+                        </h3>
+                        <p class="text-xs font-bold text-brand-red mb-2 uppercase tracking-wide">KERJA SAMA DENGAN INFLUENCER</p>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            Fasilitasi kemitraan strategis dengan key opinion leaders (KOL) dan influencer yang sesuai niche bisnis untuk jangkauan promosi yang lebih luas dan tepercaya.
+                        </p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-brand-red">
+                        <span>KOL & Endorsement</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Service 6: SOCIAL MEDIA MANAGEMENT -->
+                <div class="glass-card p-8 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 shadow-lg hover:-translate-y-2 transition-all duration-300 group flex flex-col justify-between reveal-on-scroll">
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-800 text-white flex items-center justify-center text-2xl font-bold shadow-md mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white font-display mb-3 group-hover:text-emerald-500 transition-colors">
+                            SOCIAL MEDIA MANAGEMENT
+                        </h3>
+                        <p class="text-xs font-bold text-emerald-500 mb-2 uppercase tracking-wide">MENGELOLA AKUN DAN AKTIVITAS BRAND</p>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            Pengelolaan menyeluruh operasional akun media sosial Anda dari penjadwalan posting, interaksi komentar, hingga evaluasi performa berkala.
+                        </p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-emerald-500">
+                        <span>Full Account Operations</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-us" class="py-24 bg-slate-100 dark:bg-[#07130a] relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-5 space-y-6 reveal-on-scroll">
+                    <span class="px-3 py-1 rounded-lg bg-brand-green/10 text-brand-green font-bold text-xs uppercase tracking-wider">
+                        Mengapa Kami
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white font-display leading-tight">
+                        Mengapa Memilih <br>Barokah Production?
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-300 text-base leading-relaxed">
+                        Kami mengabungkan efisiensi biaya, kecepatan eksekusi, dan kreativitas tinggi untuk memastikan brand Anda tampil menonjol.
+                    </p>
+
+                    <div class="pt-4 space-y-4">
+                        <div class="flex items-center gap-4 p-4 rounded-2xl glass-card border border-slate-200 dark:border-slate-800">
+                            <div class="w-12 h-12 rounded-xl bg-brand-green/20 text-brand-green flex items-center justify-center font-bold text-xl flex-shrink-0">
+                                <i class="fa-solid fa-tags"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Harga Kaki Lima</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Paket terjangkau ramah UMKM & Kreator.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 p-4 rounded-2xl glass-card border border-slate-200 dark:border-slate-800">
+                            <div class="w-12 h-12 rounded-xl bg-brand-orange/20 text-brand-orange flex items-center justify-center font-bold text-xl flex-shrink-0">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Kualitas Bintang Lima</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Standar visual & narasi profesional.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Cards -->
+                <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6 reveal-on-scroll">
+                    
+                    <div class="glass-card p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-md">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-blue/10 text-brand-blue flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-handshake"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Creative Partner Sejati</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Bukan sekadar vendor, kami mendampingi strategi pertumbuhan akun Anda dengan kepedulian penuh.
+                        </p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-md">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-yellow/20 text-yellow-600 dark:text-brand-yellow flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Proses Simpel & Anti Rumit</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Alur kerja yang ringkas, diskusi fleksibel, dan langsung menyasar kebutuhan audiens target.
+                        </p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-md">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-red/10 text-brand-red flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Konten Relevan & Dekat</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Pendekatan konten humanis yang relevan dengan tren terkini sehingga memicu keterikatan tinggi.
+                        </p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-md">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Respon Cepat & Ramah</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Komunikasi via WhatsApp yang responsif untuk mendukung kelancaran proyek harian Anda.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Portfolio Preview Section (Informed by PDF sample themes) -->
+    <section id="portfolio" class="py-24 bg-white dark:bg-[#0b1a0e] relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 reveal-on-scroll">
+                <div>
+                    <span class="px-3 py-1 rounded-lg bg-brand-green/10 text-brand-green font-bold text-xs uppercase tracking-wider">
+                        Karya Terbaru
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white font-display mt-2">
+                        Preview Portofolio Konten
+                    </h2>
+                </div>
+                <p class="text-slate-500 dark:text-slate-400 text-sm mt-2 md:mt-0 max-w-md">
+                    Contoh konsep visual, ide branding, dan kreasi media sosial yang adaptif & berdampak.
+                </p>
+            </div>
+
+            <!-- Portfolio Cards Grid -->
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- Sample Card 1: Culinary / UMKM promo from PDF -->
+                <div class="group rounded-3xl glass-card overflow-hidden border border-slate-200 dark:border-slate-800 shadow-lg reveal-on-scroll">
+                    <div class="relative h-64 bg-slate-900 overflow-hidden">
+                        <!-- Custom Stylized Graphic Preview -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-brand-orange via-amber-600 to-yellow-500 p-6 flex flex-col justify-between text-white group-hover:scale-105 transition-transform duration-500">
+                            <span class="px-3 py-1 rounded-full bg-black/40 text-xs font-bold w-max">UMKM Culinary Promo</span>
+                            <div class="space-y-1">
+                                <span class="text-xs font-bold uppercase tracking-widest text-yellow-200">KONTEN VIRAL</span>
+                                <p class="text-xl font-extrabold leading-tight">SE-GEROBAK SO-GTC SEKALIAN! Kenyang 20 ribuan!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-brand-green uppercase">Shooting & Editing + Desain</span>
+                        <h3 class="font-bold text-slate-900 dark:text-white text-base mt-1">Campaign Promosi Kuliner UMKM</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Konsep video pendek menggugah selera dengan engagement tinggi.</p>
+                    </div>
+                </div>
+
+                <!-- Sample Card 2: Brand Promo / Discount -->
+                <div class="group rounded-3xl glass-card overflow-hidden border border-slate-200 dark:border-slate-800 shadow-lg reveal-on-scroll">
+                    <div class="relative h-64 bg-slate-900 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-brand-green via-emerald-800 to-slate-900 p-6 flex flex-col justify-between text-white group-hover:scale-105 transition-transform duration-500">
+                            <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-bold w-max">Social Media Feed</span>
+                            <div class="space-y-1">
+                                <span class="text-xs font-bold uppercase tracking-widest text-brand-yellow">BACK FOR ANOTHER BOWL</span>
+                                <p class="text-2xl font-black text-brand-yellow">20% OFF</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-brand-orange uppercase">Desain Media Sosial</span>
+                        <h3 class="font-bold text-slate-900 dark:text-white text-base mt-1">Branding Feed Instagram</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Visual konsisten untuk meningkatkan identitas dan daya tarik pembeli.</p>
+                    </div>
+                </div>
+
+                <!-- Sample Card 3: Creative Concept / Personal Brand -->
+                <div class="group rounded-3xl glass-card overflow-hidden border border-slate-200 dark:border-slate-800 shadow-lg reveal-on-scroll">
+                    <div class="relative h-64 bg-slate-900 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-brand-blue via-indigo-900 to-slate-900 p-6 flex flex-col justify-between text-white group-hover:scale-105 transition-transform duration-500">
+                            <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-bold w-max">Personal Brand</span>
+                            <div class="space-y-1">
+                                <span class="text-xs font-bold uppercase tracking-widest text-sky-300">STRATEGI KONTEN</span>
+                                <p class="text-lg font-bold">Bangun Citra Positif & Konsisten di Media Sosial</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-brand-blue uppercase">Digital PR & Management</span>
+                        <h3 class="font-bold text-slate-900 dark:text-white text-base mt-1">Optimasasi Citra Kreator</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Pengelolaan interaksi audiens & strategi konten berkelanjutan.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Call To Action (CTA) Section -->
+    <section id="contact" class="py-20 relative overflow-hidden bg-slate-100 dark:bg-[#07130a]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="rounded-3xl bg-gradient-to-br from-brand-green via-emerald-900 to-slate-950 p-8 sm:p-14 text-white shadow-2xl relative overflow-hidden reveal-on-scroll">
+                
+                <!-- Ambient Glow Background -->
+                <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-brand-yellow/20 rounded-full blur-3xl"></div>
+                <div class="absolute -left-20 -top-20 w-80 h-80 bg-brand-orange/20 rounded-full blur-3xl"></div>
+
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    
+                    <div class="lg:col-span-8 space-y-4">
+                        <span class="px-4 py-1.5 rounded-full bg-white/10 text-brand-yellow text-xs font-bold uppercase tracking-wider border border-white/20">
+                            Siap Bekerjasama?
+                        </span>
+                        <h2 class="text-3xl sm:text-5xl font-extrabold font-display leading-tight">
+                            Siap Tingkatkan Citra Brand Anda Bersama Barokah Production?
+                        </h2>
+                        <p class="text-emerald-100 text-base sm:text-lg max-w-2xl font-normal">
+                            Nikmati solusi kreatif <strong class="text-white">&ldquo;Harga Kaki Lima, Kualitas Bintang Lima&rdquo;</strong>. Hubungi tim kami hari ini untuk konsultasi kebutuhan media sosial Anda.
+                        </p>
+
+                        <!-- Contact Quick Links -->
+                        <div class="pt-4 flex flex-wrap gap-6 text-sm font-semibold">
+                            <a href="tel:081382432895" class="flex items-center gap-2 text-emerald-200 hover:text-white transition-colors">
+                                <i class="fa-solid fa-phone text-brand-yellow"></i>
+                                <span>0813-8243-2895</span>
+                            </a>
+                            <a href="https://instagram.com/barokah_berkah" target="_blank" class="flex items-center gap-2 text-emerald-200 hover:text-white transition-colors">
+                                <i class="fa-brands fa-instagram text-brand-yellow"></i>
+                                <span>@barokah_berkah</span>
+                            </a>
+                            <a href="https://tiktok.com/@Barokah_berkah" target="_blank" class="flex items-center gap-2 text-emerald-200 hover:text-white transition-colors">
+                                <i class="fa-brands fa-tiktok text-brand-yellow"></i>
+                                <span>@Barokah_berkah</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4 flex flex-col gap-4">
+                        <a href="https://wa.me/6281382432895?text=Halo%20Barokah%20Production,%20saya%20tertarik%20bekerjasama." target="_blank" class="w-full py-5 rounded-2xl bg-brand-yellow hover:bg-yellow-400 text-slate-950 font-extrabold text-center text-lg shadow-xl hover:scale-105 transition-all duration-300 flex items-center justify-center gap-3 btn-ripple">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>Hubungi WhatsApp</span>
+                        </a>
+                        
+                        <button onclick="openModal()" class="w-full py-4 rounded-2xl glass-card text-white hover:bg-white/20 font-bold text-sm border border-white/30 transition-all text-center">
+                            Formulir Pesan Cepat
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+     <section id="team" class="py-24 px-6 md:px-16 lg:px-24 bg-bk-darkgreen text-bk-offwhite">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 reveal-up">
+                    <h2 class="font-display font-extrabold text-4xl md:text-6xl uppercase leading-none">Meet <br><span class="text-bk-yellow">The Team</span></h2>
+                    <p class="max-w-md font-light text-bk-offwhite/70">Orang-orang kreatif di balik layar yang memastikan setiap frame bercerita dengan sempurna.</p>
+                </div>
+                
+                <!-- Grid of 7 -->
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                    
+                    <!-- Member Template -->
+                    <div class="relative group img-zoom-container rounded-lg bg-bk-darkgreen border border-bk-offwhite/10 aspect-[3/4] cursor-pointer reveal-up">
+                        <!-- Placeholder Image (Uses placehold.co mapped to palette) -->
+                        <img src="azza.png" alt="Executive Producer" class="w-full h-full object-cover rounded-lg">
+                        
+                        <!-- Hover Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-bk-darkgreen via-bk-darkgreen/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 rounded-lg">
+                            <h3 class="font-display font-bold text-xl uppercase translate-y-4 group-hover:translate-y-0 transition-transform duration-300">Azza Neviano Sumara</h3>
+                            <p class="text-bk-yellow text-sm font-medium translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">Executive Producer</p>
+                        </div>
+                    </div>
+
+                    <div class="relative group img-zoom-container rounded-lg bg-bk-darkgreen border border-bk-offwhite/10 aspect-[3/4] cursor-pointer reveal-up" style="transition-delay: 100ms;">
+                        <img src="DHEA.png" alt="Producer" class="w-full h-full object-cover rounded-lg">
+                        <div class="absolute inset-0 bg-gradient-to-t from-bk-darkgreen via-bk-darkgreen/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 rounded-lg">
+                            <h3 class="font-display font-bold text-xl uppercase translate-y-4 group-hover:translate-y-0 transition-transform duration-300">Dhea Anjelita</h3>
+                            <p class="text-bk-orange text-sm font-medium translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">Producer</p>
+                        </div>
+                    </div>
+
+                    <div class="relative group img-zoom-container rounded-lg bg-bk-darkgreen border border-bk-offwhite/10 aspect-[3/4] cursor-pointer reveal-up" style="transition-delay: 200ms;">
+                        <img src="TIARA.png" alt="Line Producer" class="w-full h-full object-cover rounded-lg">
+                        <div class="absolute inset-0 bg-gradient-to-t from-bk-darkgreen via-bk-darkgreen/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 rounded-lg">
+                            <h3 class="font-display font-bold text-xl uppercase translate-y-4 group-hover:translate-y-0 transition-transform duration-300">Tiara Dwi Safitri</h3>
+                            <p class="text-bk-yellow text-sm font-medium translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">Line Producer</p>
+                        </div>
+                    </div>
+
+                    <div class="relative group img-zoom-container rounded-lg bg-bk-darkgreen border border-bk-offwhite/10 aspect-[3/4] cursor-pointer reveal-up" style="transition-delay: 300ms;">
+                        <img src="FARAS.png" alt="Director" class="w-full h-full object-cover rounded-lg">
+                        <div class="absolute inset-0 bg-gradient-to-t from-bk-darkgreen via-bk-darkgreen/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 rounded-lg">
+                            <h3 class="font-display font-bold text-xl uppercase translate-y-4 group-hover:translate-y-0 transition-transform duration-300">Faras Rizq Fauzan</h3>
+                            <p class="text-bk-emerald text-sm font-medium translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">Director</p>
+                        </div>
+                    </div>
+
+                    <div class="relative group img-zoom-container rounded-lg bg-bk-darkgreen border border-bk-offwhite/10 aspect-[3/4] cursor-pointer reveal-up">
+                        <img src="ALBA.png" alt="DOP" class="w-full h-full object-cover rounded-lg">
+                        <div class="absolute inset-0 bg-gradient-to-t from-bk-darkgreen via-bk-darkgreen/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 rounded-lg">
+                            <h3 class="font-display font-bold text-xl uppercase translate-y-4 group-hover:translate-y-0 transition-transform duration-300">Al Bari Dzul</h3>
+                            <p class="text-bk-blue text-sm font-medium translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">DOP</p>
+                        </div>
+                    </div>
+
+                    <div class="relative group img-zoom-container rounded-lg bg-bk-darkgreen border border-bk-offwhite/10 aspect-[3/4] cursor-pointer reveal-up" style="transition-delay: 100ms;">
+                        <img src="AKBAR.png" alt="Editor" class="w-full h-full object-cover rounded-lg">
+                        <div class="absolute inset-0 bg-gradient-to-t from-bk-darkgreen via-bk-darkgreen/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 rounded-lg">
+                            <h3 class="font-display font-bold text-xl uppercase translate-y-4 group-hover:translate-y-0 transition-transform duration-300">Akbar Fadillah</h3>
+                            <p class="text-bk-maroon text-sm font-medium translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">Editor</p>
+                        </div>
+                    </div>
+
+                    <!-- 7th member (spans 2 cols on mobile/tablet to balance layout) -->
+                    <div class="relative group img-zoom-container rounded-lg bg-bk-darkgreen border border-bk-offwhite/10 aspect-[3/4] cursor-pointer col-span-2 md:col-span-3 lg:col-span-1 lg:aspect-[3/4] reveal-up" style="transition-delay: 200ms;">
+                        <img src="ELINA.png" alt="Designer" class="w-full h-full object-cover rounded-lg lg:block hidden">
+                        <img src="ELINA.png" alt="Designer" class="w-full h-full object-cover rounded-lg block lg:hidden">
+                        
+                        <div class="absolute inset-0 bg-gradient-to-t from-bk-darkgreen via-bk-darkgreen/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 rounded-lg">
+                            <h3 class="font-display font-bold text-xl uppercase translate-y-4 group-hover:translate-y-0 transition-transform duration-300">Elina Julianti </h3>
+                            <p class="text-bk-yellow text-sm font-medium translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">Designer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-16 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                
+                <!-- Col 1: Brand Info -->
+                <div class="space-y-4 md:col-span-1">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xl font-bold text-white font-display">Barokah Production</span>
+                    </div>
+                    <p class="text-xs leading-relaxed text-slate-400">
+                        Production House & Creative Partner. Solusi konten media sosial terjangkau dan berkualitas bintang lima.
+                    </p>
+                </div>
+
+                <!-- Col 2: Nav Links -->
+                <div class="space-y-3">
+                    <p class="text-xs font-bold text-white uppercase tracking-wider">Navigasi</p>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#about" class="hover:text-brand-green-light transition-colors">Tentang Kami</a></li>
+                        <li><a href="#services" class="hover:text-brand-green-light transition-colors">Layanan SERVICE++</a></li>
+                        <li><a href="#why-us" class="hover:text-brand-green-light transition-colors">Keunggulan</a></li>
+                        <li><a href="#portfolio" class="hover:text-brand-green-light transition-colors">Portofolio</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Services Summary -->
+                <div class="space-y-3">
+                    <p class="text-xs font-bold text-white uppercase tracking-wider">Layanan Utama</p>
+                    <ul class="space-y-2 text-xs">
+                        <li>Perencanaan Konten</li>
+                        <li>Desain Media Sosial</li>
+                        <li>Shooting & Editing</li>
+                        <li>Digital Public Relations</li>
+                        <li>Influencer Management</li>
+                        <li>Social Media Management</li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Contact & Socials -->
+                <div class="space-y-3">
+                    <p class="text-xs font-bold text-white uppercase tracking-wider">Hubungi Kami</p>
+                    <p class="text-xs flex items-center gap-2 text-slate-300">
+                        <i class="fa-solid fa-phone text-brand-green"></i>
+                        0813-8243-2895
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <a href="https://instagram.com/barokah_berkah" target="_blank" aria-label="Instagram Barokah Production" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-brand-green text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://tiktok.com/@Barokah_berkah" target="_blank" aria-label="TikTok Barokah Production" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-brand-green text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                        <a href="https://wa.me/6281382432895" target="_blank" aria-label="WhatsApp Barokah Production" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-brand-green text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>&copy; 2026 Barokah Production. All rights reserved.</p>
+                <p class="text-slate-400 font-medium">&ldquo;Harga kaki lima, Kualitas bintang lima&rdquo;</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Modal Consultation Form -->
+    <div id="contact-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm hidden transition-opacity">
+        <div class="glass-card max-w-md w-full rounded-3xl p-6 sm:p-8 relative border border-slate-200 dark:border-slate-800 shadow-2xl bg-white dark:bg-slate-900">
+            
+            <button onclick="closeModal()" aria-label="Tutup Modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white font-display mb-1">Konsultasi Layanan Kreatif</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-6">Isi formulir singkat di bawah untuk terhubung langsung via WhatsApp.</p>
+
+            <form id="consultation-form" class="space-y-4">
+                <div>
+                    <label for="form-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nama / Brand Anda</label>
+                    <input type="text" id="form-name" required placeholder="Contoh: Budi (Kopi Barokah)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-brand-green">
+                </div>
+
+                <div>
+                    <label for="form-service" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Layanan yang Diminati</label>
+                    <select id="form-service" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-brand-green">
+                        <option value="Perencanaan Konten">Perencanaan Konten</option>
+                        <option value="Desain Media Sosial">Desain Media Sosial</option>
+                        <option value="Shooting & Editing">Shooting dan Editing</option>
+                        <option value="Digital Public Relations">Digital Public Relations</option>
+                        <option value="Influencer Management">Influencer Management</option>
+                        <option value="Social Media Management">Social Media Management</option>
+                        <option value="Paket Lengkap / Konsultasi General">Paket Lengkap / Konsultasi General</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="form-note" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Catatan Singkat (Opsional)</label>
+                    <textarea id="form-note" rows="3" placeholder="Ceritakan kebutuhan media sosial Anda..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-brand-green"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-green hover:bg-brand-green-dark text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Kirim via WhatsApp</span>
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Modal Controls
+        function openModal() {
+            document.getElementById('contact-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('contact-modal').classList.add('hidden');
+        }
+
+        // Handle Consultation Form
+        document.getElementById('consultation-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('form-name').value;
+            const service = document.getElementById('form-service').value;
+            const note = document.getElementById('form-note').value;
+
+            const text = `Halo Barokah Production, saya ${name}. Saya tertarik dengan layanan "${service}". ${note ? 'Catatan: ' + note : ''}`;
+            const encodedText = encodeURIComponent(text);
+            
+            window.open(`https://wa.me/6281382432895?text=${encodedText}`, '_blank');
+            closeModal();
+        });
+
+        // Intersection Observer for Scroll Animations
+        const observerOptions = {
+            root: null,
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
